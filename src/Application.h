@@ -9,7 +9,7 @@ class Application {
 public:
     Application(std::unique_ptr<IInput> input,
                 std::unique_ptr<IRenderer> renderer,
-                std::unique_ptr<MusicPlayer> music = nullptr,
+                std::unique_ptr<MusicPlayer> music = nullptr, // optional
                 const GameSettings& settings = GameSettings{});
     void run();
 

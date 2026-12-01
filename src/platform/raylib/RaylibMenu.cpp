@@ -11,8 +11,9 @@ namespace {
     const Rectangle bagButton{615, 290, 285, 45};
     const Rectangle musicOnButton{300, 390, 180, 45};
     const Rectangle musicOffButton{510, 390, 180, 45};
-    const Rectangle classicButton{300, 490, 285, 45};
-    const Rectangle customButton{615, 490, 285, 45};
+    const Rectangle classicButton{300, 490, 180, 45};
+    const Rectangle customButton{510, 490, 180, 45};
+    const Rectangle upbeatButton{720, 490, 180, 45};
     const Rectangle startButton{510, 600, 180, 45};
 
     void button(Rectangle bounds, const char* label, bool selected, bool enabled = true) {
@@ -51,6 +52,8 @@ bool RaylibMenu::run() {
                 settings_.musicTrack = MusicTrack::Classic;
             else if (CheckCollisionPointRec(mouse, customButton) && settings_.musicEnabled)
                 settings_.musicTrack = MusicTrack::Custom;
+            else if (CheckCollisionPointRec(mouse, upbeatButton) && settings_.musicEnabled)
+                settings_.musicTrack = MusicTrack::Upbeat;
             else if (CheckCollisionPointRec(mouse, startButton))
                 return true;
         }
@@ -77,7 +80,9 @@ void RaylibMenu::draw() const {
     DrawText("Soundtrack", 300, 455, 22, RAYWHITE);
     button(classicButton, "Tetris theme", settings_.musicTrack == MusicTrack::Classic,
            classicAvailable_ && settings_.musicEnabled);
-    button(customButton, "My upbeat song", settings_.musicTrack == MusicTrack::Custom,
+    button(customButton, "Cloud", settings_.musicTrack == MusicTrack::Custom,
+           settings_.musicEnabled);
+    button(upbeatButton, "Upbeat", settings_.musicTrack == MusicTrack::Upbeat,
            settings_.musicEnabled);
     if (!classicAvailable_)
         DrawText("Tetris theme unavailable in this build.", 300, 550, 18, GRAY);

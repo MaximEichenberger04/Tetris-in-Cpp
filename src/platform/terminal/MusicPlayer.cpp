@@ -7,20 +7,30 @@
 #include <mmsystem.h>
 #include <stdexcept>
 
+namespace {
+    int resourceForTrack(MusicTrack track) {
+        switch (track) {
+            case MusicTrack::Classic: return 101;
+            case MusicTrack::Custom: return 102;
+            case MusicTrack::Upbeat: return 104;
+        }
+        throw std::invalid_argument("Unknown music track.");
+    }
+}
+
 MusicPlayer::~MusicPlayer() {
     stop();
 }
 
 bool MusicPlayer::isAvailable(MusicTrack track) {
-    const int id = track == MusicTrack::Classic ? 101 : 102;
+    const int id = resourceForTrack(track);
     return FindResourceW(GetModuleHandleW(nullptr), MAKEINTRESOURCEW(id), L"WAVE") != nullptr;
 }
 
 void MusicPlayer::playLoop() {
     if (playing_) return; // Do not restart the track every frame.
 
-    // Theme is resource 101; upbeat song is resource 102.
-    const int id = track_ == MusicTrack::Classic ? 101 : 102;
+    const int id = resourceForTrack(track_);
     if (!PlaySoundW(MAKEINTRESOURCEW(id), GetModuleHandleW(nullptr),
                     SND_RESOURCE | SND_ASYNC | SND_LOOP | SND_NODEFAULT)) {
         throw std::runtime_error("Could not play the embedded soundtrack.");

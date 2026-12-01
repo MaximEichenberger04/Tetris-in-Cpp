@@ -13,7 +13,8 @@ enum class RandomizerMode { // random pieces or bag of 7
 
 enum class MusicTrack { // tetris track or own track
     Classic,
-    Custom
+    Custom,
+    Upbeat
 };
 
 struct GameSettings {

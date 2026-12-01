@@ -43,6 +43,16 @@ int main() {
     require(backToCustom.run() && backToCustom.settings().musicEnabled
             && backToCustom.settings().musicTrack == MusicTrack::Custom,
             "Custom selection or music toggle failed.");
+    RaylibMenu upbeat(true);
+    script({{730, 500}, {520, 400}, {310, 500}, {520, 610}});
+    require(upbeat.run() && !upbeat.settings().musicEnabled
+            && upbeat.settings().musicTrack == MusicTrack::Upbeat,
+            "Upbeat selection should survive muting; disabled tracks must ignore clicks.");
+    RaylibMenu upbeatPlaying(true);
+    script({{730, 500}, {520, 610}});
+    require(upbeatPlaying.run() && upbeatPlaying.settings().musicEnabled
+            && upbeatPlaying.settings().musicTrack == MusicTrack::Upbeat,
+            "Start should preserve enabled Upbeat selection.");
     RaylibMenu closed;
     script({});
     require(!closed.run(), "Closing menu must not start game.");

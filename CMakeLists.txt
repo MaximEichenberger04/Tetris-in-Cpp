@@ -14,7 +14,7 @@ if(WIN32)
     add_library(tetris_audio src/platform/terminal/MusicPlayer.cpp)
     target_link_libraries(tetris_audio PUBLIC winmm)
     set_source_files_properties(assets/music.rc PROPERTIES
-        OBJECT_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/assets/tetris_soundtrack_30pct.wav;${CMAKE_CURRENT_SOURCE_DIR}/assets/8bit-upbeat-1_30pct.wav;${CMAKE_CURRENT_SOURCE_DIR}/assets/game-over_30pct.wav")
+        OBJECT_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/assets/tetris_soundtrack_30pct.wav;${CMAKE_CURRENT_SOURCE_DIR}/assets/cloud_60pct.wav;${CMAKE_CURRENT_SOURCE_DIR}/assets/8bit-upbeat-1_30pct.wav;${CMAKE_CURRENT_SOURCE_DIR}/assets/game-over_30pct.wav")
     add_executable(tetris src/main.cpp src/Application.cpp
         assets/music.rc
         src/platform/terminal/TerminalInput.cpp
