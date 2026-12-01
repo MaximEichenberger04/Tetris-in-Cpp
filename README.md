@@ -47,3 +47,11 @@ The graphical menu offers the classic Tetris theme, **Cloud** (my own BeepBox so
 ```
 
 Runs eight test programs covering grid memory management, collisions, row clearing, game logic, piece generation, input/rendering, menu settings, and audio transitions. The script uses the raylib toolchain above; adjust `$toolchain` in `test.ps1` if needed. Test executables are generated in `build/`.
+
+## License
+
+Copyright 2026 Maxim Eichenberger.
+
+The project source code is licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) for the full terms.
+
+Third-party music, assets, and libraries remain subject to their respective licenses.
