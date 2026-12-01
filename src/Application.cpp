@@ -35,6 +35,7 @@ void Application::run() {
         // Apply past time before current actions so a hard drop cannot charge
         // the previous frame's time to the newly spawned piece.
         // Cap long window/terminal stalls for comfortable play.
+        const GameStatus previousStatus = game_.status();
         game_.update(std::min(elapsed, 0.25));
         for (Action action : actions) {
             game_.handleAction(action);
@@ -42,8 +43,9 @@ void Application::run() {
         if (music_) {
             if (game_.status() == GameStatus::Running) {
                 music_->playLoop();
-            } else {
-                music_->stop();
+            } else if (previousStatus == GameStatus::Running) {
+                // Trigger once on the transition, never on subsequent frames.
+                music_->playGameOver();
             }
         }
         renderer_->render(game_);

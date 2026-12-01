@@ -75,12 +75,12 @@ void RaylibMenu::draw() const {
     button(musicOnButton, "On", settings_.musicEnabled);
     button(musicOffButton, "Off", !settings_.musicEnabled);
     DrawText("Soundtrack", 300, 455, 22, RAYWHITE);
-    button(classicButton, "Classic", settings_.musicTrack == MusicTrack::Classic,
+    button(classicButton, "Tetris theme", settings_.musicTrack == MusicTrack::Classic,
            classicAvailable_ && settings_.musicEnabled);
-    button(customButton, "My version", settings_.musicTrack == MusicTrack::Custom,
+    button(customButton, "My upbeat song", settings_.musicTrack == MusicTrack::Custom,
            settings_.musicEnabled);
     if (!classicAvailable_)
-        DrawText("Classic unavailable: add assets/classic.wav and rebuild.", 300, 550, 18, GRAY);
+        DrawText("Tetris theme unavailable in this build.", 300, 550, 18, GRAY);
     button(startButton, "START", true);
     DrawText("Escape: close", 300, 665, 18, LIGHTGRAY);
     EndDrawing();
